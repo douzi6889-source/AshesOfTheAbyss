@@ -43,7 +43,7 @@ func _on_viewport_resized() -> void:
     queue_redraw()
 
 func _reset_run() -> void:
-    var s := get_viewport_rect().size
+    var s: Vector2 = get_viewport_rect().size
     player_pos = s * 0.5
     player_hp = MAX_HP
     wave = 1
@@ -58,8 +58,8 @@ func _spawn_wave() -> void:
     var count := 4 + wave * 2
     for i in range(count):
         var angle := TAU * float(i) / float(count)
-        var distance := min(s.x, s.y) * 0.39
-        var p := s * 0.5 + Vector2(cos(angle), sin(angle)) * distance
+        var distance: float = minf(s.x, s.y) * 0.39
+        var p: Vector2 = s * 0.5 + Vector2(cos(angle), sin(angle)) * distance
         enemies.append({
             "pos": p,
             "hp": 2 + int(wave / 3),
