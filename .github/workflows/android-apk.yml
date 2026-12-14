@@ -57,6 +57,15 @@ jobs:
           test -x "$JAVA_HOME/bin/java"
           test -x "$ANDROID_HOME/platform-tools/adb"
 
+      - name: Validate GDScript before export
+        run: |
+          set -o pipefail
+          godot --headless --editor --path . --quit --verbose 2>&1 | tee /tmp/godot-validation.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Failed to load script" /tmp/godot-validation.log; then
+            echo "GDScript validation failed; refusing to export a broken APK."
+            exit 1
+          fi
+
       - name: Prepare output directory
         run: mkdir -p build
 
