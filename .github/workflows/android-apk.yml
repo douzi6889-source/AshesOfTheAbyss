@@ -14,6 +14,17 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Install Android export prerequisites
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends openjdk-17-jdk fontconfig unzip wget
+          echo "JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64" >> "$GITHUB_ENV"
+          mkdir -p "$HOME/.local/share/godot/export_templates/4.7.2.stable"
+          wget -q "https://downloads.godotengine.org/?flavor=stable&platform=templates&slug=export_templates.tpz&version=4.7.2" -O /tmp/godot-templates.tpz
+          unzip -q /tmp/godot-templates.tpz -d /tmp/godot-templates
+          cp -a /tmp/godot-templates/templates/. "$HOME/.local/share/godot/export_templates/4.7.2.stable/"
+          cp /tmp/godot-templates/templates/version.txt "$HOME/.local/share/godot/export_templates/4.7.2.stable/version.txt"
+
       - name: Prepare output directory
         run: mkdir -p build
 
